@@ -1,0 +1,34 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+.env
+venv/
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Project data
+*.jsonl
+*.lock
+*_stdout.log
+model_bot_state.json
+boxlock_state.json
+boxlock_config.json
+model_bot_config.json
+model_bot_log.jsonl
+boxlock_log.jsonl
+model_training_data.jsonl
+model.json
+model_gb.joblib
+model_scaler.joblib
+model_bot_dash.html
+backups/
