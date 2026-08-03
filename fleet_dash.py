@@ -602,8 +602,8 @@ function buildOneCard(bot) {
       <span class="drag-handle" draggable="false">⠿</span>
       <span class="icon">${bot.icon || '\u{1F916}'}</span>
       <div class="info">
-        <div class="name">${bot.port ? `<a href="http://raspi:${bot.port}/" target="_blank" style="color:var(--fg);text-decoration:none">${bot.name}</a>` : bot.name} <span class="series-tag">${bot.series || ''}</span></div>
-        <div class="desc">${bot.description || ''}</div>
+        <div class="name">${bot.port ? `<a href="http://raspi:${bot.port}/" target="_blank" style="color:var(--fg);text-decoration:none">${bot.name}</a>` : bot.name}</div>
+        <div class="desc">${bot.description || ''} <span data-bind="ticker" style="font-family:monospace;font-size:11px;color:var(--amber)"></span></div>
       </div>
       <span class="mode-badge ${cname(bot.mode)}">${clabel(bot.mode)}</span>
     </div>
@@ -704,6 +704,21 @@ function updateOneCard(card, data, bot) {
   }
   txt(card, 'cycleState', cycleState !== '\u2014' ? cycleState : '');
 
+  // Ticker timestamp — extract short form from cycle key or ticker field
+  let tickerStr = s.ticker || '';
+  if (!tickerStr && cycleKeys.length > 0) tickerStr = cycleKeys[cycleKeys.length - 1];
+  // Strip series prefix, show just the date-time part
+  const tickerSpan = bind(card, 'ticker');
+  if (tickerSpan) {
+    const parts = tickerStr.split('-');
+    if (parts.length >= 2) {
+      // Show the last segment as a compact timestamp
+      tickerSpan.textContent = parts.slice(-2).join('-');
+    } else {
+      tickerSpan.textContent = tickerStr;
+    }
+  }
+
   const cc = s.cycle_seconds_left;
   txt(card, 'cycleCountdown', cc != null ? Math.floor(cc/60) + 'm' + (cc%60) + 's' : '');
 
@@ -728,7 +743,14 @@ function updateOneCard(card, data, bot) {
     const retP = rawReturn != null ? rawReturn + '%' : '\u2014';
 
     let html = '';
+    // Shares: count from the latest cycle
+    let latestShares = '\u2014';
+    if (cycleKeys.length > 0) {
+      const c = st.cycles[cycleKeys[cycleKeys.length - 1]];
+      if (c && c.count != null) latestShares = c.count;
+    }
     if (bot.category === 'boxlock' || bot.category === 'model') {
+      html += '<div class="stat-item"><div class="sl">Shares</div><div class="sv">' + latestShares + '</div></div>';
       html += '<div class="stat-item"><div class="sl">P&L Today</div><div class="sv ' + fmtClass(rawPnlToday) + '">' + pnlT + '</div></div>';
       html += '<div class="stat-item"><div class="sl">P&L All</div><div class="sv ' + fmtClass(rawPnlTotal) + '">' + pnlA + '</div></div>';
       html += '<div class="stat-item"><div class="sl">Account</div><div class="sv">' + totalB + '</div></div>';
@@ -901,8 +923,8 @@ async function sendAction(botId, actionId) {
 init();
 </script>
 </body>
-</html>"""
-
+</html>
+"""
 # ---- entry ----
 def main():
     httpd = ThreadingHTTPServer(("0.0.0.0", PORT), H)
