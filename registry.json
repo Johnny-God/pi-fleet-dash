@@ -1,5 +1,5 @@
 {
-  "_comment": "Fleet Dashboard Registry — add any new bot here and restart fleet-dash.service to see it in the UI. Each bot must expose a /status endpoint returning JSON.",
+  "_comment": "Fleet Dashboard Registry \u2014 add any new bot here and restart fleet-dash.service to see it in the UI. Each bot must expose a /status endpoint returning JSON.",
   "bots": [
     {
       "id": "boxlock-btc",
@@ -9,7 +9,7 @@
       "series": "KXBTC15M",
       "mode": "real",
       "category": "boxlock",
-      "icon": "🔒",
+      "icon": "\ud83d\udd12",
       "endpoints": {
         "status": "/status",
         "history": "/history",
@@ -17,30 +17,72 @@
         "dash": "/"
       },
       "controls": {
-        "enabled": {"label": "Enabled", "type": "toggle"},
-        "mode": {"label": "Mode", "type": "readonly"},
-        "entry_lo": {"label": "Entry Low", "type": "slider", "min": 0.3, "max": 1.0, "step": 0.01},
-        "entry_hi": {"label": "Entry High", "type": "slider", "min": 0.3, "max": 1.0, "step": 0.01},
-        "per_cycle_cap": {"label": "Per-Cycle Cap", "type": "number"},
-        "max_bet": {"label": "Max Bet", "type": "number"},
-        "lock_at": {"label": "Lock At", "type": "number", "min": 0.001, "max": 0.5, "step": 0.001},
-        "sell_exit": {"label": "Sell Exit", "type": "toggle"},
-        "sell_at": {"label": "Sell At", "type": "number", "min": 0.5, "max": 1.0, "step": 0.01},
-        "early_exit": {"label": "Early Exit", "type": "toggle"},
-        "entry_mom_gate": {"label": "Mom Gate", "type": "number", "step": 0.01},
-        "lock_max_count": {"label": "Max Lock Count", "type": "number"}
+        "enabled": {
+          "label": "Enabled",
+          "type": "toggle"
+        },
+        "mode": {
+          "label": "Mode",
+          "type": "readonly"
+        },
+        "entry_lo": {
+          "label": "Entry Low",
+          "type": "slider",
+          "min": 0.3,
+          "max": 1.0,
+          "step": 0.01
+        },
+        "entry_hi": {
+          "label": "Entry High",
+          "type": "slider",
+          "min": 0.3,
+          "max": 1.0,
+          "step": 0.01
+        },
+        "kelly_max_pct": {
+          "label": "Max % Per Cycle",
+          "type": "number",
+          "step": 1
+        },
+        "kelly_fraction": {
+          "label": "Kelly Fraction",
+          "type": "slider",
+          "min": 0.01,
+          "max": 1.0,
+          "step": 0.01
+        },
+        "sell_at": {
+          "label": "Sell At",
+          "type": "number",
+          "min": 0.5,
+          "max": 1.0,
+          "step": 0.01
+        },
+        "sell_exit": {
+          "label": "Sell Exit",
+          "type": "toggle"
+        },
+        "early_exit": {
+          "label": "Early Exit",
+          "type": "toggle"
+        },
+        "entry_mom_gate": {
+          "label": "Mom Gate",
+          "type": "number",
+          "step": 0.01
+        }
       },
       "actions": []
     },
     {
       "id": "boxlock-eth",
       "name": "Box-Lock ETH",
-      "description": "Paper ETH 15M box-lock strategy",
+      "description": "Live ETH 15M box-lock strategy",
       "port": 8793,
       "series": "KXETH15M",
-      "mode": "paper",
+      "mode": "real",
       "category": "boxlock",
-      "icon": "🔷",
+      "icon": "\ud83d\udd37",
       "endpoints": {
         "status": "/status",
         "history": "/history",
@@ -48,18 +90,60 @@
         "dash": "/"
       },
       "controls": {
-        "enabled": {"label": "Enabled", "type": "toggle"},
-        "mode": {"label": "Mode", "type": "readonly"},
-        "entry_lo": {"label": "Entry Low", "type": "slider", "min": 0.3, "max": 1.0, "step": 0.01},
-        "entry_hi": {"label": "Entry High", "type": "slider", "min": 0.3, "max": 1.0, "step": 0.01},
-        "per_cycle_cap": {"label": "Per-Cycle Cap", "type": "number"},
-        "max_bet": {"label": "Max Bet", "type": "number"},
-        "lock_at": {"label": "Lock At", "type": "number", "min": 0.001, "max": 0.5, "step": 0.001},
-        "sell_exit": {"label": "Sell Exit", "type": "toggle"},
-        "sell_at": {"label": "Sell At", "type": "number", "min": 0.5, "max": 1.0, "step": 0.01},
-        "early_exit": {"label": "Early Exit", "type": "toggle"},
-        "entry_mom_gate": {"label": "Mom Gate", "type": "number", "step": 0.01},
-        "lock_max_count": {"label": "Max Lock Count", "type": "number"}
+        "enabled": {
+          "label": "Enabled",
+          "type": "toggle"
+        },
+        "mode": {
+          "label": "Mode",
+          "type": "readonly"
+        },
+        "entry_lo": {
+          "label": "Entry Low",
+          "type": "slider",
+          "min": 0.3,
+          "max": 1.0,
+          "step": 0.01
+        },
+        "entry_hi": {
+          "label": "Entry High",
+          "type": "slider",
+          "min": 0.3,
+          "max": 1.0,
+          "step": 0.01
+        },
+        "kelly_max_pct": {
+          "label": "Max % Per Cycle",
+          "type": "number",
+          "step": 1
+        },
+        "kelly_fraction": {
+          "label": "Kelly Fraction",
+          "type": "slider",
+          "min": 0.01,
+          "max": 1.0,
+          "step": 0.01
+        },
+        "sell_at": {
+          "label": "Sell At",
+          "type": "number",
+          "min": 0.5,
+          "max": 1.0,
+          "step": 0.01
+        },
+        "sell_exit": {
+          "label": "Sell Exit",
+          "type": "toggle"
+        },
+        "early_exit": {
+          "label": "Early Exit",
+          "type": "toggle"
+        },
+        "entry_mom_gate": {
+          "label": "Mom Gate",
+          "type": "number",
+          "step": 0.01
+        }
       },
       "actions": []
     },
@@ -71,7 +155,7 @@
       "series": "KXSOL15M",
       "mode": "paper",
       "category": "boxlock",
-      "icon": "🪙",
+      "icon": "\ud83e\ude99",
       "endpoints": {
         "status": "/status",
         "history": "/history",
@@ -79,18 +163,60 @@
         "dash": "/"
       },
       "controls": {
-        "enabled": {"label": "Enabled", "type": "toggle"},
-        "mode": {"label": "Mode", "type": "readonly"},
-        "entry_lo": {"label": "Entry Low", "type": "slider", "min": 0.3, "max": 1.0, "step": 0.01},
-        "entry_hi": {"label": "Entry High", "type": "slider", "min": 0.3, "max": 1.0, "step": 0.01},
-        "per_cycle_cap": {"label": "Per-Cycle Cap", "type": "number"},
-        "max_bet": {"label": "Max Bet", "type": "number"},
-        "lock_at": {"label": "Lock At", "type": "number", "min": 0.001, "max": 0.5, "step": 0.001},
-        "sell_exit": {"label": "Sell Exit", "type": "toggle"},
-        "sell_at": {"label": "Sell At", "type": "number", "min": 0.5, "max": 1.0, "step": 0.01},
-        "early_exit": {"label": "Early Exit", "type": "toggle"},
-        "entry_mom_gate": {"label": "Mom Gate", "type": "number", "step": 0.01},
-        "lock_max_count": {"label": "Max Lock Count", "type": "number"}
+        "enabled": {
+          "label": "Enabled",
+          "type": "toggle"
+        },
+        "mode": {
+          "label": "Mode",
+          "type": "readonly"
+        },
+        "entry_lo": {
+          "label": "Entry Low",
+          "type": "slider",
+          "min": 0.3,
+          "max": 1.0,
+          "step": 0.01
+        },
+        "entry_hi": {
+          "label": "Entry High",
+          "type": "slider",
+          "min": 0.3,
+          "max": 1.0,
+          "step": 0.01
+        },
+        "kelly_max_pct": {
+          "label": "Max % Per Cycle",
+          "type": "number",
+          "step": 1
+        },
+        "kelly_fraction": {
+          "label": "Kelly Fraction",
+          "type": "slider",
+          "min": 0.01,
+          "max": 1.0,
+          "step": 0.01
+        },
+        "sell_at": {
+          "label": "Sell At",
+          "type": "number",
+          "min": 0.5,
+          "max": 1.0,
+          "step": 0.01
+        },
+        "sell_exit": {
+          "label": "Sell Exit",
+          "type": "toggle"
+        },
+        "early_exit": {
+          "label": "Early Exit",
+          "type": "toggle"
+        },
+        "entry_mom_gate": {
+          "label": "Mom Gate",
+          "type": "number",
+          "step": 0.01
+        }
       },
       "actions": []
     },
@@ -102,7 +228,7 @@
       "series": "KXBTC15M",
       "mode": "paper",
       "category": "boxlock",
-      "icon": "🧪",
+      "icon": "\ud83e\uddea",
       "endpoints": {
         "status": "/status",
         "history": "/history",
@@ -110,18 +236,60 @@
         "dash": "/"
       },
       "controls": {
-        "enabled": {"label": "Enabled", "type": "toggle"},
-        "mode": {"label": "Mode", "type": "readonly"},
-        "entry_lo": {"label": "Entry Low", "type": "slider", "min": 0.3, "max": 1.0, "step": 0.01},
-        "entry_hi": {"label": "Entry High", "type": "slider", "min": 0.3, "max": 1.0, "step": 0.01},
-        "per_cycle_cap": {"label": "Per-Cycle Cap", "type": "number"},
-        "max_bet": {"label": "Max Bet", "type": "number"},
-        "lock_at": {"label": "Lock At", "type": "number", "min": 0.001, "max": 0.5, "step": 0.001},
-        "sell_exit": {"label": "Sell Exit", "type": "toggle"},
-        "sell_at": {"label": "Sell At", "type": "number", "min": 0.5, "max": 1.0, "step": 0.01},
-        "early_exit": {"label": "Early Exit", "type": "toggle"},
-        "entry_mom_gate": {"label": "Mom Gate", "type": "number", "step": 0.01},
-        "lock_max_count": {"label": "Max Lock Count", "type": "number"}
+        "enabled": {
+          "label": "Enabled",
+          "type": "toggle"
+        },
+        "mode": {
+          "label": "Mode",
+          "type": "readonly"
+        },
+        "entry_lo": {
+          "label": "Entry Low",
+          "type": "slider",
+          "min": 0.3,
+          "max": 1.0,
+          "step": 0.01
+        },
+        "entry_hi": {
+          "label": "Entry High",
+          "type": "slider",
+          "min": 0.3,
+          "max": 1.0,
+          "step": 0.01
+        },
+        "kelly_max_pct": {
+          "label": "Max % Per Cycle",
+          "type": "number",
+          "step": 1
+        },
+        "kelly_fraction": {
+          "label": "Kelly Fraction",
+          "type": "slider",
+          "min": 0.01,
+          "max": 1.0,
+          "step": 0.01
+        },
+        "sell_at": {
+          "label": "Sell At",
+          "type": "number",
+          "min": 0.5,
+          "max": 1.0,
+          "step": 0.01
+        },
+        "sell_exit": {
+          "label": "Sell Exit",
+          "type": "toggle"
+        },
+        "early_exit": {
+          "label": "Early Exit",
+          "type": "toggle"
+        },
+        "entry_mom_gate": {
+          "label": "Mom Gate",
+          "type": "number",
+          "step": 0.01
+        }
       },
       "actions": []
     },
@@ -133,7 +301,7 @@
       "series": "KXBTC15M",
       "mode": "paper",
       "category": "model",
-      "icon": "🤖",
+      "icon": "\ud83e\udd16",
       "endpoints": {
         "status": "/status",
         "config": "/config",
@@ -141,17 +309,52 @@
         "dash": "/"
       },
       "controls": {
-        "enabled": {"label": "Enabled", "type": "toggle"},
-        "mode": {"label": "Mode", "type": "readonly"},
-        "max_bet": {"label": "Max Bet", "type": "number"},
-        "per_cycle_cap": {"label": "Per-Cycle Cap", "type": "number"},
-        "entry_lo": {"label": "Entry Low", "type": "slider", "min": 0.3, "max": 1.0, "step": 0.01},
-        "entry_hi": {"label": "Entry High", "type": "slider", "min": 0.3, "max": 1.0, "step": 0.01},
-        "early_exit": {"label": "Early Exit", "type": "toggle"},
-        "entry_mom_gate": {"label": "Mom Gate", "type": "number", "step": 0.01}
+        "enabled": {
+          "label": "Enabled",
+          "type": "toggle"
+        },
+        "mode": {
+          "label": "Mode",
+          "type": "readonly"
+        },
+        "max_bet": {
+          "label": "Max Bet",
+          "type": "number"
+        },
+        "per_cycle_cap": {
+          "label": "Per-Cycle Cap",
+          "type": "number"
+        },
+        "entry_lo": {
+          "label": "Entry Low",
+          "type": "slider",
+          "min": 0.3,
+          "max": 1.0,
+          "step": 0.01
+        },
+        "entry_hi": {
+          "label": "Entry High",
+          "type": "slider",
+          "min": 0.3,
+          "max": 1.0,
+          "step": 0.01
+        },
+        "early_exit": {
+          "label": "Early Exit",
+          "type": "toggle"
+        },
+        "entry_mom_gate": {
+          "label": "Mom Gate",
+          "type": "number",
+          "step": 0.01
+        }
       },
       "actions": [
-        {"id": "reload-model", "label": "Reload Model", "endpoint": "/reload-model"}
+        {
+          "id": "reload-model",
+          "label": "Reload Model",
+          "endpoint": "/reload-model"
+        }
       ]
     },
     {
@@ -162,7 +365,7 @@
       "series": "multi",
       "mode": "multi",
       "category": "service",
-      "icon": "🔍",
+      "icon": "\ud83d\udd0d",
       "endpoints": {},
       "controls": {},
       "actions": [],
@@ -177,7 +380,7 @@
       "series": "KXBTC15M",
       "mode": "paper",
       "category": "service",
-      "icon": "📊",
+      "icon": "\ud83d\udcca",
       "endpoints": {},
       "controls": {},
       "actions": [],
@@ -192,7 +395,7 @@
       "series": "multi",
       "mode": "multi",
       "category": "service",
-      "icon": "📈",
+      "icon": "\ud83d\udcc8",
       "endpoints": {},
       "controls": {},
       "actions": [],
@@ -202,12 +405,12 @@
     {
       "id": "iphone-hooks",
       "name": "iPhone Hooks",
-      "description": "iPhone webhook bridge (Pushcut/Shortcuts → Telegram, Obsidian)",
+      "description": "iPhone webhook bridge (Pushcut/Shortcuts \u2192 Telegram, Obsidian)",
       "port": 8795,
       "series": null,
       "mode": "service",
       "category": "service",
-      "icon": "📱",
+      "icon": "\ud83d\udcf1",
       "endpoints": {
         "status": "/health",
         "dash": "/"
@@ -223,12 +426,158 @@
       "series": "KXBTC15M",
       "mode": "paper",
       "category": "service",
-      "icon": "⚡",
+      "icon": "\u26a1",
       "endpoints": {
         "status": "/status",
         "health": "/health"
       },
       "controls": {},
+      "actions": []
+    },
+    {
+      "id": "boxlock-doge",
+      "name": "Box-Lock DOGE",
+      "description": "Paper DOGE 15M box-lock strategy",
+      "port": 8798,
+      "series": "KXDOGE15M",
+      "mode": "paper",
+      "category": "boxlock",
+      "icon": "\ud83d\udc15",
+      "endpoints": {
+        "status": "/status",
+        "history": "/history",
+        "config": "/config",
+        "dash": "/"
+      },
+      "controls": {
+        "enabled": {
+          "label": "Enabled",
+          "type": "toggle"
+        },
+        "mode": {
+          "label": "Mode",
+          "type": "readonly"
+        },
+        "entry_lo": {
+          "label": "Entry Low",
+          "type": "slider",
+          "min": 0.3,
+          "max": 1.0,
+          "step": 0.01
+        },
+        "entry_hi": {
+          "label": "Entry High",
+          "type": "slider",
+          "min": 0.3,
+          "max": 1.0,
+          "step": 0.01
+        },
+        "kelly_max_pct": {
+          "label": "Max % Per Cycle",
+          "type": "number",
+          "step": 1
+        },
+        "kelly_fraction": {
+          "label": "Kelly Fraction",
+          "type": "slider",
+          "min": 0.01,
+          "max": 1.0,
+          "step": 0.01
+        },
+        "sell_at": {
+          "label": "Sell At",
+          "type": "number",
+          "min": 0.5,
+          "max": 1.0,
+          "step": 0.01
+        },
+        "sell_exit": {
+          "label": "Sell Exit",
+          "type": "toggle"
+        },
+        "early_exit": {
+          "label": "Early Exit",
+          "type": "toggle"
+        },
+        "entry_mom_gate": {
+          "label": "Mom Gate",
+          "type": "number",
+          "step": 0.01
+        }
+      },
+      "actions": []
+    },
+    {
+      "id": "boxlock-xrp",
+                  "name": "Box-Lock XRP",
+                  "description": "Paper XRP 15M box-lock strategy",
+                  "port": 8799,
+                  "series": "KXXRP15M",
+                  "mode": "real",
+      "category": "boxlock",
+      "icon": "\ud83d\udc8e",
+      "endpoints": {
+        "status": "/status",
+        "history": "/history",
+        "config": "/config",
+        "dash": "/"
+      },
+      "controls": {
+        "enabled": {
+          "label": "Enabled",
+          "type": "toggle"
+        },
+        "mode": {
+          "label": "Mode",
+          "type": "readonly"
+        },
+        "entry_lo": {
+          "label": "Entry Low",
+          "type": "slider",
+          "min": 0.3,
+          "max": 1.0,
+          "step": 0.01
+        },
+        "entry_hi": {
+          "label": "Entry High",
+          "type": "slider",
+          "min": 0.3,
+          "max": 1.0,
+          "step": 0.01
+        },
+        "kelly_max_pct": {
+          "label": "Max % Per Cycle",
+          "type": "number",
+          "step": 1
+        },
+        "kelly_fraction": {
+          "label": "Kelly Fraction",
+          "type": "slider",
+          "min": 0.01,
+          "max": 1.0,
+          "step": 0.01
+        },
+        "sell_at": {
+          "label": "Sell At",
+          "type": "number",
+          "min": 0.5,
+          "max": 1.0,
+          "step": 0.01
+        },
+        "sell_exit": {
+          "label": "Sell Exit",
+          "type": "toggle"
+        },
+        "early_exit": {
+          "label": "Early Exit",
+          "type": "toggle"
+        },
+        "entry_mom_gate": {
+          "label": "Mom Gate",
+          "type": "number",
+          "step": 0.01
+        }
+      },
       "actions": []
     }
   ]

@@ -123,8 +123,10 @@ def compute_summary(bots, statuses):
         data = s.get("data", {})
         if s.get("status") == "ok" or data.get("alive"):
             online += 1
-        is_real = bot.get("mode") == "real"
-        is_paper = bot.get("mode") == "paper"
+        # Use live config mode from the bot's status, fallback to registry
+        live_mode = data.get("config", {}).get("mode", bot.get("mode"))
+        is_real = live_mode == "real"
+        is_paper = live_mode == "paper"
         if is_real:
             real_count += 1
         elif is_paper:
@@ -140,7 +142,8 @@ def compute_summary(bots, statuses):
             paper_pnl_all += pnl_a
         acct = data.get("account", {})
         total = acct.get("total") or data.get("bankroll") or 0
-        if is_real:
+        # Multiple real bots share the same Kalshi account — only count once
+        if is_real and live_balance == 0.0:
             live_balance += total
     return {
         "online": online,
@@ -747,7 +750,7 @@ function updateOneCard(card, data, bot) {
     let latestShares = '\u2014';
     if (cycleKeys.length > 0) {
       const c = st.cycles[cycleKeys[cycleKeys.length - 1]];
-      if (c && c.count != null) latestShares = c.count;
+      if (c && (c.shares_filled != null || c.count != null)) latestShares = c.shares_filled || c.count;
     }
     if (bot.category === 'boxlock' || bot.category === 'model') {
       html += '<div class="stat-item"><div class="sl">Shares</div><div class="sv">' + latestShares + '</div></div>';

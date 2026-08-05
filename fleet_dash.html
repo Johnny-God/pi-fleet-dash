@@ -18,7 +18,7 @@ h1 { font-size: 20px; margin-bottom: 4px; }
 /* Summary bar */
 .summary { display: flex; gap: 8px; margin-bottom: 12px; flex-wrap: wrap; }
 .s-card { background: var(--card); border: 1px solid var(--border); border-radius: 8px; padding: 10px 14px; flex: 1; min-width: 100px; text-align: center; }
-.s-card .val { font-size: 18px; font-weight: 700; }
+.s-card .val { font-size: 22px; font-weight: 700; }
 .s-card .lbl { font-size: 11px; color: var(--gray); margin-top: 2px; }
 /* Bot grid */
 .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(360px, 1fr)); gap: 10px; transition: opacity 0.15s; }
@@ -128,14 +128,43 @@ function $(id) { return document.getElementById(id); }
 function qs(s, p) { return (p || document).querySelector(s); }
 function qsa(s, p) { return (p || document).querySelectorAll(s); }
 
-function fmtNum(n) { return typeof n === 'number' ? n.toFixed(2) : '\u2014'; }
+function utcTsToEt(tsStr) {
+  // Convert UTC ISO timestamp to ET time string (HH:MM:SS)
+  if (!tsStr) return '';
+  const d = new Date(tsStr.replace('Z', '+00:00'));
+  return d.toLocaleString('en-US', {timeZone: 'America/New_York', hour12: false, hour: '2-digit', minute: '2-digit', second: '2-digit'});
+}
+
+function fmtNum(n) {
+  if (typeof n !== 'number') return '\u2014';
+  const abs = Math.abs(n);
+  if (abs >= 1000000) return (n / 1000000).toFixed(1) + 'M';
+  if (abs >= 1000) return (n / 1000).toFixed(1) + 'K';
+  return n.toFixed(2);
+}
 function fmtClass(n) { return n > 0 ? 'green' : n < 0 ? 'red' : ''; }
 function fmtPnl(n) {
   if (n == null) return '\u2014';
-  const s = n >= 0 ? '+' + n.toFixed(2) : n.toFixed(2);
+  const abs = Math.abs(n);
+  let scaled;
+  if (abs >= 1000000) {
+    scaled = (n / 1000000).toFixed(1) + 'M';
+  } else if (abs >= 1000) {
+    scaled = (n / 1000).toFixed(1) + 'K';
+  } else if (abs >= 100) {
+    scaled = n.toFixed(1);
+  } else {
+    scaled = n.toFixed(2);
+  }
+  const s = n >= 0 ? '+' + scaled : scaled;
   return s;
 }
-function ts() { return new Date().toLocaleTimeString(); }
+function ts() {
+  // Convert to US Eastern time
+  const now = new Date();
+  const et = now.toLocaleString('en-US', {timeZone: 'America/New_York', hour12: false, hour: '2-digit', minute: '2-digit', second: '2-digit'});
+  return et;
+}
 function cname(m) {
   return m === 'real' ? 'mode-live' : m === 'service' ? 'mode-service' : m === 'multi' ? 'mode-multi' : 'mode-paper';
 }
@@ -251,7 +280,7 @@ function buildOneCard(bot) {
         <div class="name">${bot.port ? `<a href="http://raspi:${bot.port}/" target="_blank" style="color:var(--fg);text-decoration:none">${bot.name}</a>` : bot.name}</div>
         <div class="desc">${bot.description || ''} <span data-bind="ticker" style="font-family:monospace;font-size:11px;color:var(--amber)"></span></div>
       </div>
-      <span class="mode-badge ${cname(bot.mode)}">${clabel(bot.mode)}</span>
+      <span class="mode-badge ${cname(bot.mode)}" data-bind="modeBadge">${clabel(bot.mode)}</span>
     </div>
     <div class="card-body">
       <div class="status-row">
@@ -325,6 +354,15 @@ function updateOneCard(card, data, bot) {
   const acct = s.account || {};
   const ws = s.ws || {};
   const wsOk = ws.connected != null ? ws.connected : s.ws_connected;
+
+  // Mode badge — refresh from live config
+  const liveMode = cfg.mode || bot.mode;
+  const badge = card.querySelector('[data-bind="modeBadge"]');
+  if (badge) {
+    const c = liveMode === 'real' ? 'mode-live' : liveMode === 'service' ? 'mode-service' : liveMode === 'multi' ? 'mode-multi' : 'mode-paper';
+    badge.className = 'mode-badge ' + c;
+    badge.textContent = liveMode === 'real' ? 'LIVE' : liveMode.toUpperCase();
+  }
 
   // Status dot + text
   const dot = bind(card, 'dot');
@@ -449,7 +487,7 @@ function updateOneCard(card, data, bot) {
         lh += '<div class="log-toggle" onclick="var b=this.nextElementSibling;b.classList.toggle(\'open\');this.textContent=b.classList.contains(\'open\')?\'\u25B2 Hide log\':\'\u25BC Show log (' + lastFew.length + ')\'">\u25BC Show log (' + lastFew.length + ')</div>';
         lh += '<div class="log-box">';
         for (const entry of lastFew) {
-          const ets = entry.ts ? entry.ts.slice(11, 19) : '';
+          const ets = entry.ts ? utcTsToEt(entry.ts) : '';
           const action = entry.action || '';
           const pnl = entry.pnl;
           lh += '<div class="log-line"><span class="lts">' + ets + '</span> <span class="laction">' + action + '</span>' + (pnl != null ? ' <span class="lpnl ' + (pnl>0?'green':'red') + '">$' + pnl.toFixed(2) + '</span>' : '') + '</div>';
@@ -543,6 +581,19 @@ function updateSummary(summary) {
   $('sPaperPnlAll').textContent = fmtPnl(summary.paper_pnl_all);
   $('sPaperPnlAll').className = 'val ' + fmtClass(summary.paper_pnl_all);
   $('sBalance').textContent = '$' + fmtNum(summary.live_balance);
+  scaleValFonts();
+}
+
+function scaleValFonts() {
+  document.querySelectorAll('.s-card .val').forEach(el => {
+    const len = (el.textContent || '').length;
+    let fs = 22;
+    if (len >= 12) fs = 12;
+    else if (len >= 10) fs = 14;
+    else if (len >= 8) fs = 16;
+    else if (len >= 6) fs = 19;
+    el.style.fontSize = fs + 'px';
+  });
 }
 
 // ── API calls ──
