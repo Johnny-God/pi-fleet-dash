@@ -509,11 +509,11 @@
     },
     {
       "id": "boxlock-xrp",
-                  "name": "Box-Lock XRP",
-                  "description": "Paper XRP 15M box-lock strategy",
-                  "port": 8799,
-                  "series": "KXXRP15M",
-                  "mode": "real",
+      "name": "Box-Lock XRP",
+      "description": "Paper XRP 15M box-lock strategy",
+      "port": 8799,
+      "series": "KXXRP15M",
+      "mode": "real",
       "category": "boxlock",
       "icon": "\ud83d\udc8e",
       "endpoints": {
