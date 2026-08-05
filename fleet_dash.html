@@ -277,7 +277,7 @@ function buildOneCard(bot) {
       <span class="drag-handle" draggable="false">⠿</span>
       <span class="icon">${bot.icon || '\u{1F916}'}</span>
       <div class="info">
-        <div class="name">${bot.port ? `<a href="http://raspi:${bot.port}/" target="_blank" style="color:var(--fg);text-decoration:none">${bot.name}</a>` : bot.name}</div>
+        <div class="name">${bot.port ? `<a href="http://raspi:${bot.port}/" style="color:var(--fg);text-decoration:none">${bot.name}</a>` : bot.name}</div>
         <div class="desc">${bot.description || ''} <span data-bind="ticker" style="font-family:monospace;font-size:11px;color:var(--amber)"></span></div>
       </div>
       <span class="mode-badge ${cname(bot.mode)}" data-bind="modeBadge">${clabel(bot.mode)}</span>
